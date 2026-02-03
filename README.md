@@ -34,3 +34,55 @@ SmokePing is ...
 
 cheers
 tobi
+
+---
+
+## SmokePing Go MVP
+
+This repository now includes a minimal Go-based SmokePing MVP that focuses on probing targets, storing data in RRD, and serving a JSON API.
+
+### Build
+
+```bash
+go build -o smokeping-go ./cmd/smokeping-go
+```
+
+### Configuration
+
+Create a `config.yaml` like:
+
+```yaml
+interval: 5s
+data_dir: ./data
+targets:
+  - name: google
+    host: 8.8.8.8
+    count: 20
+    timeout: 1s
+    interval: 1s
+  - name: cloudflare
+    host: 1.1.1.1
+    count: 20
+    timeout: 1s
+    interval: 1s
+```
+
+### Run
+
+```bash
+./smokeping-go -config config.yaml
+```
+
+### API
+
+```bash
+curl http://localhost:8080/health
+curl http://localhost:8080/targets
+curl "http://localhost:8080/series?target=google&from=1700000000&to=1700003600&cf=AVERAGE"
+```
+
+### Metrics
+
+```bash
+curl http://localhost:8080/metrics
+```
